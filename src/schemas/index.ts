@@ -1,16 +1,10 @@
 import { z } from 'zod';
 
-export const noteSchema = z.object({
-  title: z.string().min(3, 'Title must be at least 3 characters'),
-  content: z.string().min(10, 'Content must be at least 10 characters'),
-});
-
-export const contactSchema = z.object({
+export const checkoutSchema = z.object({
   name: z.string().min(2, 'Name is required'),
-  email: z.string().email('Invalid email'),
-  subject: z.string().min(3, 'Subject is required'),
-  message: z.string().min(20, 'Message must be at least 20 characters'),
+  email: z.string().email('Invalid email address'),
+  address: z.string().min(5, 'Address is required'),
+  city: z.string().min(2, 'City is required'),
 });
 
-export type NoteFormData = z.infer<typeof noteSchema>;
-export type ContactFormData = z.infer<typeof contactSchema>;
+export type CheckoutFormData = z.infer<typeof checkoutSchema>;

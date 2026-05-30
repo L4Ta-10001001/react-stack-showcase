@@ -1,11 +1,19 @@
-export interface Note {
+export interface Product {
   id: number;
-  title: string;
-  content: string;
-  createdAt: Date;
+  name: string;
+  price: number;
+  category: string;
+  description: string;
 }
 
-export interface NoteFormData {
-  title: string;
-  content: string;
+export interface CartItem {
+  product: Product;
+  quantity: number;
+}
+
+export interface CheckoutFormData {
+  name: string;
+  email: string;
+  address: string;
+  city: string;
 }
