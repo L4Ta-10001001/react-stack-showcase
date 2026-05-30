@@ -1,19 +1,14 @@
-export interface Product {
+export interface Feedback {
   id: number;
-  name: string;
-  price: number;
-  category: string;
-  description: string;
+  studentName: string;
+  course: string;
+  rating: number;
+  comment: string;
 }
 
-export interface CartItem {
-  product: Product;
-  quantity: number;
-}
-
-export interface CheckoutFormData {
-  name: string;
-  email: string;
-  address: string;
-  city: string;
+export interface FeedbackInput {
+  studentName: string;
+  course: string;
+  rating: number;
+  comment: string;
 }

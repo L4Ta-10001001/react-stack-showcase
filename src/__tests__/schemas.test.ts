@@ -1,32 +1,29 @@
-import { checkoutSchema } from '../schemas';
+import { feedbackSchema } from '../schemas';
 
-describe('checkoutSchema', () => {
-  const valid = {
-    name: 'Alice Smith',
-    email: 'alice@example.com',
-    address: '123 Main Street',
-    city: 'Springfield',
+describe('feedbackSchema', () => {
+  const validInput = {
+    studentName: 'Alice',
+    course: 'React',
+    rating: 5,
+    comment: 'Great content and practical examples.',
   };
 
-  it('passes with valid data', () => {
-    expect(checkoutSchema.safeParse(valid).success).toBe(true);
+  it('passes with valid input', () => {
+    expect(feedbackSchema.safeParse(validInput).success).toBe(true);
   });
 
-  it('fails with short name', () => {
-    const result = checkoutSchema.safeParse({ ...valid, name: 'A' });
+  it('fails with empty student name', () => {
+    const result = feedbackSchema.safeParse({ ...validInput, studentName: '' });
     expect(result.success).toBe(false);
   });
 
-  it('fails with invalid email', () => {
-    const result = checkoutSchema.safeParse({ ...valid, email: 'not-email' });
+  it('fails with rating out of range', () => {
+    const result = feedbackSchema.safeParse({ ...validInput, rating: 6 });
     expect(result.success).toBe(false);
-    if (!result.success) {
-      expect(result.error.issues[0].message).toBe('Invalid email address');
-    }
   });
 
-  it('fails with short address', () => {
-    const result = checkoutSchema.safeParse({ ...valid, address: 'Hwy' });
+  it('fails with short comment', () => {
+    const result = feedbackSchema.safeParse({ ...validInput, comment: 'Too short' });
     expect(result.success).toBe(false);
   });
 });
