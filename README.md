@@ -1,77 +1,63 @@
-# react-dojo
+# Branch 01 — Hooks, Context & Chakra UI
 
-A curated learning repository demonstrating the modern React ecosystem through small, focused, fully functional examples.
+## Purpose
 
-Built for a Web Programming university assignment. Each branch is a **self-contained Vite + React + TypeScript** project.
+Demonstrates React fundamentals without external state management.
+A simple blog reader + login app built with core React patterns.
 
----
+## Technologies
 
-## Prerequisites
-
-- Node.js >= 18
-- npm >= 9
-
----
-
-## Branch Index
-
-| Branch | UI Library | State | Router | Forms | Testing | Difficulty |
-|---|---|---|---|---|---|---|
-| `01-hooks-context-chakra` | Chakra UI | Context API | React Router | RHF + Zod | Jest + RTL | Beginner |
-| `02-zustand-mui-tanstack-query` | Material UI | Zustand + TanStack Query | React Router | RHF + Zod | Jest + RTL | Intermediate |
-| `03-mobx-tailwind-react-router` | Tailwind CSS | MobX | React Router | RHF + Zod | Cypress | Intermediate |
-| `04-tanstack-router-zustand-tailwind` | Tailwind CSS | Zustand | TanStack Router | RHF + Zod | Jest + RTL + Cypress | Advanced |
-| `05-tanstack-query-forms-mui` | Material UI | TanStack Query | React Router | RHF + Zod | Jest + RTL | Advanced |
-
----
-
-## How to Run Any Branch
-
-```bash
-git checkout <branch-name>
-npm install
-npm run dev
-```
-
-## How to Run Tests
-
-```bash
-# Unit tests (Jest + RTL)
-npm test
-
-# E2E tests (Cypress)
-npm run cypress:open
-# or headless:
-npm run cypress:run
-```
-
----
-
-## Learning Roadmap
-
-1. **`01-hooks-context-chakra`** — Start here. Pure React fundamentals: hooks, Context, simple routing.
-2. **`02-zustand-mui-tanstack-query`** — Add real global state and server state (data fetching).
-3. **`03-mobx-tailwind-react-router`** — Explore reactive/OOP state and utility-first CSS.
-4. **`04-tanstack-router-zustand-tailwind`** — Modern file-based, type-safe routing.
-5. **`05-tanstack-query-forms-mui`** — Complex async forms with mutations and optimistic updates.
-
----
-
-## Technology Coverage
-
-| Technology | Branches |
+| Technology | Role |
 |---|---|
-| Chakra UI | 01 |
-| Material UI | 02, 05 |
-| Tailwind CSS | 03, 04 |
-| Context API | 01 |
-| Zustand | 02, 04 |
-| MobX | 03 |
-| TanStack Query | 02, 05 |
-| React Router | 01, 02, 03, 05 |
-| TanStack Router | 04 |
-| React Hook Form | 01, 02, 03, 04, 05 |
-| Zod | 01, 02, 03, 04, 05 |
-| useState / useEffect / useRef | 01 (explicit), all |
-| Jest + React Testing Library | 01, 02, 04, 05 |
-| Cypress | 03, 04 |
+| Chakra UI v2 | Component library, theming |
+| Context API | Global auth state (no external lib) |
+| React Router v6 | Client-side routing, nested routes |
+| React Hook Form | Form state and submission |
+| Zod | Schema validation |
+| useState | Local component state |
+| useEffect | Data fetching with cleanup |
+| useRef | DOM access without re-renders |
+| Jest + RTL | Unit + component tests |
+
+## Run
+
+```bash
+npm install
+npm run dev       # http://localhost:5173
+npm test          # Jest + RTL
+```
+
+## Folder Structure
+
+```
+src/
+├── components/
+│   ├── Layout.tsx        # Shell with <Navbar> + <Outlet>
+│   └── Navbar.tsx        # Navigation using useLocation + useAuth
+├── context/
+│   └── AuthContext.tsx   # Provider + useAuth hook
+├── hooks/
+│   ├── usePosts.ts       # useEffect + useState data fetching
+│   └── useInputFocus.ts  # useRef for DOM access
+├── pages/
+│   ├── HomePage.tsx      # Landing page
+│   ├── PostsPage.tsx     # useEffect demo
+│   ├── HooksDemoPage.tsx # useState vs useRef comparison
+│   └── LoginPage.tsx     # RHF + Zod + Context
+├── schemas/index.ts      # Zod schemas
+├── types/index.ts        # TypeScript interfaces
+└── __tests__/
+    ├── AuthContext.test.tsx
+    ├── schemas.test.ts
+    └── useInputFocus.test.ts
+```
+
+## Key Concepts
+
+- **useState** — local state that triggers re-renders on change
+- **useEffect** — side effects (fetching, subscriptions) with cleanup
+- **useRef** — mutable value or DOM node that survives renders without causing them
+- **Context API** — share state across the tree without prop drilling
+- **React Router** — nested routes with `<Outlet>`, `useNavigate`, `useLocation`
+- **React Hook Form** — uncontrolled form management with `register`, `handleSubmit`
+- **Zod** — parse-based validation, integrates with RHF via `zodResolver`
