@@ -1,153 +1,82 @@
-# React Dojo
+# React Dojo — University Assignment Repository
 
-Proyecto academico desarrollado con React + Vite para la materia de Programacion Web.
+Curated React learning repository built for Web Programming evaluation.
+Each branch is an independent `React + TypeScript + Vite` project focused on a specific technology stack.
 
-Incluye tres modulos principales:
+## Goal
 
-- Calculadora simple (`/simple`)
-- Calculadora completa (`/completa`)
-- Catalogo de personajes de Rick & Morty (`/catalogo` y `/catalogo/:id`)
+Demonstrate practical usage of the modern React ecosystem through small, focused, runnable examples.
 
----
+## Prerequisites
 
-## Tecnologias
+- Node.js 18+
+- npm 9+
 
-- React 19
-- Vite
-- React Router DOM
-- MUI (Material UI)
-- Fetch API
+## Branch Matrix
 
----
+| Branch | UI Library | State Management | Router | Forms & Validation | Testing | Learning Objective |
+|---|---|---|---|---|---|---|
+| `01-hooks-context-chakra` | Chakra UI | Context API | React Router | React Hook Form + Zod | Jest + RTL | React fundamentals: hooks, context, routing |
+| `02-zustand-mui-tanstack-query` | Material UI | Zustand + TanStack Query | React Router | React Hook Form + Zod | Jest + RTL | Global state + server state in one app |
+| `03-mobx-tailwind-react-router` | Tailwind CSS | MobX | React Router | React Hook Form + Zod | Cypress | Reactive state model + utility-first styling |
+| `04-tanstack-router-zustand-tailwind` | Tailwind CSS | Zustand | TanStack Router | React Hook Form + Zod | Jest + RTL + Cypress | Type-safe routing and cart state architecture |
+| `05-tanstack-query-forms-mui` | Material UI | TanStack Query (server state) | React Router | React Hook Form + Zod | Jest + RTL | Mutations, optimistic updates, async form workflows |
 
-## Rutas de la aplicacion
+## Learning Roadmap
 
-- `/` -> Home con accesos a cada modulo
-- `/simple` -> Calculadora simple (suma de dos numeros)
-- `/completa` -> Calculadora completa con teclado numerico y operadores
-- `/catalogo` -> Lista de personajes con busqueda y resumen por estado
-- `/catalogo/:id` -> Vista detalle del personaje seleccionado
+Recommended order:
 
----
+1. `01-hooks-context-chakra`
+2. `02-zustand-mui-tanstack-query`
+3. `03-mobx-tailwind-react-router`
+4. `04-tanstack-router-zustand-tailwind`
+5. `05-tanstack-query-forms-mui`
 
-## Funcionalidades
+This progression moves from core React concepts to increasingly advanced state/routing/data patterns.
 
-### 1) Home
-
-- Titulo principal "React Dojo"
-- Navegacion a cada modulo mediante botones
-
-### 2) Calculadora simple
-
-- Dos campos numericos (Numero 1 y Numero 2)
-- Boton **Sumar**
-- Boton **Limpiar** para reiniciar entradas y resultado
-- Enlace de regreso al inicio
-
-### 3) Calculadora completa
-
-- Display con valor actual (inicia en `0`)
-- Botones numericos y operadores
-- Boton `C` para limpiar todo
-- Boton `DEL` para borrar el ultimo caracter
-- Boton `=` para evaluar la expresion
-- Enlace de regreso al inicio
-
-### 4) Catalogo Rick & Morty
-
-- Consumo de API publica: `https://rickandmortyapi.com/api/character`
-- Grid responsive de tarjetas
-- Busqueda en tiempo real por nombre
-- Badge de estado (`Alive`, `Dead`, `unknown`)
-- Resumen por estado usando `reduce`
-- Vista detalle por personaje con imagen y datos adicionales
-
----
-
-## Estructura de carpetas
-
-```txt
-react-dojo/
-|- public/
-|- src/
-|  |- components/
-|  |  |- Home.jsx
-|  |  |- CalculadoraSimple.jsx
-|  |  |- CalculadoraCompleta.jsx
-|  |  |- SearchBar.jsx
-|  |  |- CharacterCard.jsx
-|  |  |- CharacterDetail.jsx
-|  |- pages/
-|  |  |- CatalogPage.jsx
-|  |  |- CharacterDetailPage.jsx
-|  |- App.jsx
-|  |- App.css
-|  |- index.css
-|  |- main.jsx
-|  |- theme.js
-|- package.json
-|- vite.config.js
-```
-
----
-
-## Instalacion y ejecucion local
-
-1. Clonar el repositorio:
+## How to Run Any Branch
 
 ```bash
-git clone git@github.com:L4Ta-10001001/react-dojo.git
-cd react-dojo
-```
-
-2. Instalar dependencias:
-
-```bash
+git checkout <branch-name>
 npm install
-```
-
-3. Ejecutar en desarrollo:
-
-```bash
 npm run dev
 ```
 
-4. Build de produccion:
+## Test Commands
+
+Depending on the branch:
 
 ```bash
-npm run build
+# Jest + RTL branches
+npm test
+
+# Cypress branches (03 and 04)
+npm run cypress:open
+npm run cypress:run
 ```
 
-5. Previsualizar build:
+## Branch Strategy and Conventions
 
-```bash
-npm run preview
-```
+- Each branch is **self-contained** and independently runnable.
+- Examples are intentionally small for academic evaluation.
+- Folder naming conventions:
+  - Components: `PascalCase.tsx`
+  - Hooks: `useX.ts`
+  - Stores: `useXStore.ts` or `xStore.ts`
+  - Schemas: `xSchema.ts` or `schemas/index.ts`
+  - Tests: `*.test.ts` / `*.test.tsx`
 
----
+## Suggested Commit Sequence (Per Branch)
 
-## Flujo de ramas (Git Flow usado en el proyecto)
+1. `feat: init vite react ts project`
+2. `feat: add ui library setup`
+3. `feat: configure router`
+4. `feat: add state management example`
+5. `feat: add forms with zod validation`
+6. `test: add unit/e2e tests`
+7. `docs: add branch-specific README`
 
-- `main`: rama principal (produccion / entrega final)
-- `dev`: integracion de funcionalidades
-- `qa`: rama de revision para el profesor
-- `feat/*`: ramas de trabajo por modulo o sesion
+## Notes for Evaluation
 
-Flujo aplicado:
-
-1. Desarrollo en `feat/*`
-2. Merge a `dev`
-3. Merge de `dev` a `qa`
-4. Revision y merge final de `qa` a `main`
-
----
-
-## Nota para revision academica
-
-Para evaluar la entrega, se recomienda revisar la rama `qa` y luego aprobar merge hacia `main`.
-
----
-
-## Autor
-
-- GitHub: [L4Ta-10001001](https://github.com/L4Ta-10001001)
+- This repository is designed as a learning showcase, not an enterprise app.
+- Every branch prioritizes conceptual clarity over architectural complexity.
