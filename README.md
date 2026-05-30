@@ -1,153 +1,77 @@
-# React Dojo
+# react-dojo
 
-Proyecto academico desarrollado con React + Vite para la materia de Programacion Web.
+A curated learning repository demonstrating the modern React ecosystem through small, focused, fully functional examples.
 
-Incluye tres modulos principales:
-
-- Calculadora simple (`/simple`)
-- Calculadora completa (`/completa`)
-- Catalogo de personajes de Rick & Morty (`/catalogo` y `/catalogo/:id`)
+Built for a Web Programming university assignment. Each branch is a **self-contained Vite + React + TypeScript** project.
 
 ---
 
-## Tecnologias
+## Prerequisites
 
-- React 19
-- Vite
-- React Router DOM
-- MUI (Material UI)
-- Fetch API
+- Node.js >= 18
+- npm >= 9
 
 ---
 
-## Rutas de la aplicacion
+## Branch Index
 
-- `/` -> Home con accesos a cada modulo
-- `/simple` -> Calculadora simple (suma de dos numeros)
-- `/completa` -> Calculadora completa con teclado numerico y operadores
-- `/catalogo` -> Lista de personajes con busqueda y resumen por estado
-- `/catalogo/:id` -> Vista detalle del personaje seleccionado
-
----
-
-## Funcionalidades
-
-### 1) Home
-
-- Titulo principal "React Dojo"
-- Navegacion a cada modulo mediante botones
-
-### 2) Calculadora simple
-
-- Dos campos numericos (Numero 1 y Numero 2)
-- Boton **Sumar**
-- Boton **Limpiar** para reiniciar entradas y resultado
-- Enlace de regreso al inicio
-
-### 3) Calculadora completa
-
-- Display con valor actual (inicia en `0`)
-- Botones numericos y operadores
-- Boton `C` para limpiar todo
-- Boton `DEL` para borrar el ultimo caracter
-- Boton `=` para evaluar la expresion
-- Enlace de regreso al inicio
-
-### 4) Catalogo Rick & Morty
-
-- Consumo de API publica: `https://rickandmortyapi.com/api/character`
-- Grid responsive de tarjetas
-- Busqueda en tiempo real por nombre
-- Badge de estado (`Alive`, `Dead`, `unknown`)
-- Resumen por estado usando `reduce`
-- Vista detalle por personaje con imagen y datos adicionales
+| Branch | UI Library | State | Router | Forms | Testing | Difficulty |
+|---|---|---|---|---|---|---|
+| `01-hooks-context-chakra` | Chakra UI | Context API | React Router | RHF + Zod | Jest + RTL | Beginner |
+| `02-zustand-mui-tanstack-query` | Material UI | Zustand + TanStack Query | React Router | RHF + Zod | Jest + RTL | Intermediate |
+| `03-mobx-tailwind-react-router` | Tailwind CSS | MobX | React Router | RHF + Zod | Cypress | Intermediate |
+| `04-tanstack-router-zustand-tailwind` | Tailwind CSS | Zustand | TanStack Router | RHF + Zod | Jest + RTL + Cypress | Advanced |
+| `05-tanstack-query-forms-mui` | Material UI | TanStack Query | React Router | RHF + Zod | Jest + RTL | Advanced |
 
 ---
 
-## Estructura de carpetas
-
-```txt
-react-dojo/
-|- public/
-|- src/
-|  |- components/
-|  |  |- Home.jsx
-|  |  |- CalculadoraSimple.jsx
-|  |  |- CalculadoraCompleta.jsx
-|  |  |- SearchBar.jsx
-|  |  |- CharacterCard.jsx
-|  |  |- CharacterDetail.jsx
-|  |- pages/
-|  |  |- CatalogPage.jsx
-|  |  |- CharacterDetailPage.jsx
-|  |- App.jsx
-|  |- App.css
-|  |- index.css
-|  |- main.jsx
-|  |- theme.js
-|- package.json
-|- vite.config.js
-```
-
----
-
-## Instalacion y ejecucion local
-
-1. Clonar el repositorio:
+## How to Run Any Branch
 
 ```bash
-git clone git@github.com:L4Ta-10001001/react-dojo.git
-cd react-dojo
-```
-
-2. Instalar dependencias:
-
-```bash
+git checkout <branch-name>
 npm install
-```
-
-3. Ejecutar en desarrollo:
-
-```bash
 npm run dev
 ```
 
-4. Build de produccion:
+## How to Run Tests
 
 ```bash
-npm run build
+# Unit tests (Jest + RTL)
+npm test
+
+# E2E tests (Cypress)
+npm run cypress:open
+# or headless:
+npm run cypress:run
 ```
 
-5. Previsualizar build:
+---
 
-```bash
-npm run preview
-```
+## Learning Roadmap
+
+1. **`01-hooks-context-chakra`** — Start here. Pure React fundamentals: hooks, Context, simple routing.
+2. **`02-zustand-mui-tanstack-query`** — Add real global state and server state (data fetching).
+3. **`03-mobx-tailwind-react-router`** — Explore reactive/OOP state and utility-first CSS.
+4. **`04-tanstack-router-zustand-tailwind`** — Modern file-based, type-safe routing.
+5. **`05-tanstack-query-forms-mui`** — Complex async forms with mutations and optimistic updates.
 
 ---
 
-## Flujo de ramas (Git Flow usado en el proyecto)
+## Technology Coverage
 
-- `main`: rama principal (produccion / entrega final)
-- `dev`: integracion de funcionalidades
-- `qa`: rama de revision para el profesor
-- `feat/*`: ramas de trabajo por modulo o sesion
-
-Flujo aplicado:
-
-1. Desarrollo en `feat/*`
-2. Merge a `dev`
-3. Merge de `dev` a `qa`
-4. Revision y merge final de `qa` a `main`
-
----
-
-## Nota para revision academica
-
-Para evaluar la entrega, se recomienda revisar la rama `qa` y luego aprobar merge hacia `main`.
-
----
-
-## Autor
-
-- GitHub: [L4Ta-10001001](https://github.com/L4Ta-10001001)
+| Technology | Branches |
+|---|---|
+| Chakra UI | 01 |
+| Material UI | 02, 05 |
+| Tailwind CSS | 03, 04 |
+| Context API | 01 |
+| Zustand | 02, 04 |
+| MobX | 03 |
+| TanStack Query | 02, 05 |
+| React Router | 01, 02, 03, 05 |
+| TanStack Router | 04 |
+| React Hook Form | 01, 02, 03, 04, 05 |
+| Zod | 01, 02, 03, 04, 05 |
+| useState / useEffect / useRef | 01 (explicit), all |
+| Jest + React Testing Library | 01, 02, 04, 05 |
+| Cypress | 03, 04 |
