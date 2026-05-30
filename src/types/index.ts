@@ -1,16 +1,11 @@
-export interface Todo {
-  id: number;
-  text: string;
-  completed: boolean;
-}
-
-export interface Post {
+export interface Note {
   id: number;
   title: string;
-  body: string;
-  userId: number;
+  content: string;
+  createdAt: Date;
 }
 
-export interface AddTodoFormData {
-  text: string;
+export interface NoteFormData {
+  title: string;
+  content: string;
 }

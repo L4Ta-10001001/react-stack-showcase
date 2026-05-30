@@ -1,14 +1,13 @@
 import { Outlet } from 'react-router-dom';
-import { Box, Container } from '@mui/material';
 import { Navbar } from './Navbar';
 
 export function Layout() {
   return (
-    <Box sx={{ minHeight: '100vh', bgcolor: 'grey.50' }}>
+    <div className="min-h-screen bg-gray-50">
       <Navbar />
-      <Container maxWidth="md" sx={{ py: 4 }}>
+      <main className="max-w-4xl mx-auto px-4 py-8">
         <Outlet />
-      </Container>
-    </Box>
+      </main>
+    </div>
   );
 }

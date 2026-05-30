@@ -1,56 +1,35 @@
 import { Link, useLocation } from 'react-router-dom';
-import {
-  AppBar, Toolbar, Typography, Button, Box, Chip,
-} from '@mui/material';
-import { useTodoStore } from '../store/useTodoStore';
+import { observer } from 'mobx-react-lite';
+import { noteStore } from '../store/noteStore';
 
-export function Navbar() {
+// observer() makes the component re-render when MobX observables change
+export const Navbar = observer(function Navbar() {
   const location = useLocation();
-  const todos = useTodoStore((s) => s.todos);
-  const remaining = todos.filter((t) => !t.completed).length;
 
-  const isActive = (path: string) => location.pathname === path;
+  const link = (to: string, label: string) => (
+    <Link
+      to={to}
+      className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+        location.pathname === to
+          ? 'bg-indigo-700 text-white'
+          : 'text-indigo-100 hover:bg-indigo-600'
+      }`}
+    >
+      {label}
+    </Link>
+  );
 
   return (
-    <AppBar position="static">
-      <Toolbar sx={{ gap: 1 }}>
-        <Typography variant="h6" sx={{ mr: 2 }}>
-          React Dojo 02
-        </Typography>
-
-        <Button
-          color="inherit"
-          component={Link}
-          to="/"
-          variant={isActive('/') ? 'outlined' : 'text'}
-        >
-          Home
-        </Button>
-        <Button
-          color="inherit"
-          component={Link}
-          to="/todos"
-          variant={isActive('/todos') ? 'outlined' : 'text'}
-        >
-          Todos
-          {remaining > 0 && (
-            <Chip
-              label={remaining}
-              size="small"
-              color="warning"
-              sx={{ ml: 1, height: 18, fontSize: 11 }}
-            />
-          )}
-        </Button>
-        <Button
-          color="inherit"
-          component={Link}
-          to="/posts"
-          variant={isActive('/posts') ? 'outlined' : 'text'}
-        >
-          Posts
-        </Button>
-      </Toolbar>
-    </AppBar>
+    <nav className="bg-indigo-600 shadow-md">
+      <div className="max-w-4xl mx-auto px-4 py-3 flex items-center gap-3">
+        <span className="text-white font-bold text-lg mr-4">React Dojo 03</span>
+        {link('/', 'Home')}
+        {link('/notes', 'Notes')}
+        {link('/contact', 'Contact')}
+        <span className="ml-auto text-indigo-200 text-sm">
+          {noteStore.totalNotes} notes
+        </span>
+      </div>
+    </nav>
   );
-}
+});
