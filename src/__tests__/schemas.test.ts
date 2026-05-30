@@ -1,53 +1,26 @@
-import { loginSchema, contactSchema } from '../schemas';
+import { addTodoSchema } from '../schemas';
 
-describe('loginSchema', () => {
-  it('passes with valid credentials', () => {
-    const result = loginSchema.safeParse({ email: 'user@test.com', password: 'secret123' });
+describe('addTodoSchema', () => {
+  it('passes with valid text', () => {
+    const result = addTodoSchema.safeParse({ text: 'Buy groceries' });
     expect(result.success).toBe(true);
   });
 
-  it('fails with invalid email', () => {
-    const result = loginSchema.safeParse({ email: 'not-an-email', password: 'secret123' });
+  it('fails when text is too short', () => {
+    const result = addTodoSchema.safeParse({ text: 'AB' });
     expect(result.success).toBe(false);
     if (!result.success) {
-      expect(result.error.issues[0].message).toBe('Invalid email address');
+      expect(result.error.issues[0].message).toMatch(/3 characters/);
     }
   });
 
-  it('fails with short password', () => {
-    const result = loginSchema.safeParse({ email: 'user@test.com', password: '123' });
-    expect(result.success).toBe(false);
-    if (!result.success) {
-      expect(result.error.issues[0].message).toBe('Password must be at least 6 characters');
-    }
-  });
-});
-
-describe('contactSchema', () => {
-  it('passes with valid contact data', () => {
-    const result = contactSchema.safeParse({
-      name: 'Alice',
-      email: 'alice@test.com',
-      message: 'Hello, this is a test message.',
-    });
-    expect(result.success).toBe(true);
-  });
-
-  it('fails when name is too short', () => {
-    const result = contactSchema.safeParse({
-      name: 'A',
-      email: 'alice@test.com',
-      message: 'Hello, this is a test message.',
-    });
+  it('fails when text is too long', () => {
+    const result = addTodoSchema.safeParse({ text: 'A'.repeat(101) });
     expect(result.success).toBe(false);
   });
 
-  it('fails when message is too short', () => {
-    const result = contactSchema.safeParse({
-      name: 'Alice',
-      email: 'alice@test.com',
-      message: 'Short',
-    });
+  it('fails when text is empty', () => {
+    const result = addTodoSchema.safeParse({ text: '' });
     expect(result.success).toBe(false);
   });
 });

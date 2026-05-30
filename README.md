@@ -1,63 +1,57 @@
-# Branch 01 — Hooks, Context & Chakra UI
+# Branch 02 — Zustand, MUI & TanStack Query
 
 ## Purpose
 
-Demonstrates React fundamentals without external state management.
-A simple blog reader + login app built with core React patterns.
+A Todo Manager + Posts Browser demonstrating global client state with Zustand,
+server state with TanStack Query, and Material UI components.
 
 ## Technologies
 
 | Technology | Role |
 |---|---|
-| Chakra UI v2 | Component library, theming |
-| Context API | Global auth state (no external lib) |
-| React Router v6 | Client-side routing, nested routes |
-| React Hook Form | Form state and submission |
-| Zod | Schema validation |
-| useState | Local component state |
-| useEffect | Data fetching with cleanup |
-| useRef | DOM access without re-renders |
+| Material UI v5 | Component library, theming |
+| Zustand | Global client state (todos) |
+| TanStack Query v5 | Server state, caching, loading/error |
+| React Router v6 | Navigation |
+| React Hook Form | Form handling |
+| Zod | Validation |
 | Jest + RTL | Unit + component tests |
 
 ## Run
 
 ```bash
 npm install
-npm run dev       # http://localhost:5173
-npm test          # Jest + RTL
+npm run dev    # http://localhost:5173
+npm test
 ```
+
+## Key Concepts
+
+- **Zustand** — minimal global store with `create()`, state + actions in one place,
+  `useStore(selector)` pattern to subscribe to slices
+- **TanStack Query** — `useQuery` with `queryKey` + `queryFn`, automatic caching,
+  background refetch, `staleTime`, Skeleton UI while loading
+- **MUI** — `ThemeProvider`, `CssBaseline`, composition with `Stack`, `Card`, `Paper`
 
 ## Folder Structure
 
 ```
 src/
+├── api/
+│   └── posts.ts          # Standalone fetch functions for TanStack Query
 ├── components/
-│   ├── Layout.tsx        # Shell with <Navbar> + <Outlet>
-│   └── Navbar.tsx        # Navigation using useLocation + useAuth
-├── context/
-│   └── AuthContext.tsx   # Provider + useAuth hook
-├── hooks/
-│   ├── usePosts.ts       # useEffect + useState data fetching
-│   └── useInputFocus.ts  # useRef for DOM access
+│   ├── Layout.tsx
+│   └── Navbar.tsx        # Reads Zustand store for live badge count
 ├── pages/
-│   ├── HomePage.tsx      # Landing page
-│   ├── PostsPage.tsx     # useEffect demo
-│   ├── HooksDemoPage.tsx # useState vs useRef comparison
-│   └── LoginPage.tsx     # RHF + Zod + Context
-├── schemas/index.ts      # Zod schemas
-├── types/index.ts        # TypeScript interfaces
+│   ├── HomePage.tsx      # Landing with live Zustand state display
+│   ├── TodosPage.tsx     # Zustand store + RHF + Zod form
+│   └── PostsPage.tsx     # TanStack Query with Skeleton loading
+├── schemas/index.ts
+├── store/
+│   └── useTodoStore.ts   # Zustand store — todos, filter, actions
+├── types/index.ts
 └── __tests__/
-    ├── AuthContext.test.tsx
+    ├── useTodoStore.test.ts
     ├── schemas.test.ts
-    └── useInputFocus.test.ts
+    └── TodosPage.test.tsx
 ```
-
-## Key Concepts
-
-- **useState** — local state that triggers re-renders on change
-- **useEffect** — side effects (fetching, subscriptions) with cleanup
-- **useRef** — mutable value or DOM node that survives renders without causing them
-- **Context API** — share state across the tree without prop drilling
-- **React Router** — nested routes with `<Outlet>`, `useNavigate`, `useLocation`
-- **React Hook Form** — uncontrolled form management with `register`, `handleSubmit`
-- **Zod** — parse-based validation, integrates with RHF via `zodResolver`

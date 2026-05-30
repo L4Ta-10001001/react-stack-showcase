@@ -1,44 +1,56 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Box, HStack, Button, Text, Spacer } from '@chakra-ui/react';
-import { useAuth } from '../context/AuthContext';
+import {
+  AppBar, Toolbar, Typography, Button, Box, Chip,
+} from '@mui/material';
+import { useTodoStore } from '../store/useTodoStore';
 
 export function Navbar() {
-  const { isAuthenticated, user, logout } = useAuth();
   const location = useLocation();
+  const todos = useTodoStore((s) => s.todos);
+  const remaining = todos.filter((t) => !t.completed).length;
 
-  const navLink = (to: string, label: string) => (
-    <Link to={to}>
-      <Button
-        size="sm"
-        variant={location.pathname === to ? 'solid' : 'ghost'}
-        colorScheme="whiteAlpha"
-      >
-        {label}
-      </Button>
-    </Link>
-  );
+  const isActive = (path: string) => location.pathname === path;
 
   return (
-    <Box bg="teal.500" px={6} py={3} color="white">
-      <HStack>
-        <Text fontWeight="bold" fontSize="lg">React Dojo 01</Text>
-        <Spacer />
-        <HStack spacing={2}>
-          {navLink('/', 'Home')}
-          {navLink('/posts', 'Posts')}
-          {navLink('/hooks-demo', 'Hooks')}
-          {isAuthenticated ? (
-            <>
-              <Text fontSize="sm">Hi, {user?.name}</Text>
-              <Button size="sm" colorScheme="red" variant="solid" onClick={logout}>
-                Logout
-              </Button>
-            </>
-          ) : (
-            navLink('/login', 'Login')
+    <AppBar position="static">
+      <Toolbar sx={{ gap: 1 }}>
+        <Typography variant="h6" sx={{ mr: 2 }}>
+          React Dojo 02
+        </Typography>
+
+        <Button
+          color="inherit"
+          component={Link}
+          to="/"
+          variant={isActive('/') ? 'outlined' : 'text'}
+        >
+          Home
+        </Button>
+        <Button
+          color="inherit"
+          component={Link}
+          to="/todos"
+          variant={isActive('/todos') ? 'outlined' : 'text'}
+        >
+          Todos
+          {remaining > 0 && (
+            <Chip
+              label={remaining}
+              size="small"
+              color="warning"
+              sx={{ ml: 1, height: 18, fontSize: 11 }}
+            />
           )}
-        </HStack>
-      </HStack>
-    </Box>
+        </Button>
+        <Button
+          color="inherit"
+          component={Link}
+          to="/posts"
+          variant={isActive('/posts') ? 'outlined' : 'text'}
+        >
+          Posts
+        </Button>
+      </Toolbar>
+    </AppBar>
   );
 }

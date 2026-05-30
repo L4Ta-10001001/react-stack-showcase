@@ -1,14 +1,14 @@
 import { Outlet } from 'react-router-dom';
-import { Box } from '@chakra-ui/react';
+import { Box, Container } from '@mui/material';
 import { Navbar } from './Navbar';
 
 export function Layout() {
   return (
-    <Box minH="100vh" bg="gray.50">
+    <Box sx={{ minHeight: '100vh', bgcolor: 'grey.50' }}>
       <Navbar />
-      <Box as="main" maxW="container.lg" mx="auto" p={6}>
+      <Container maxWidth="md" sx={{ py: 4 }}>
         <Outlet />
-      </Box>
+      </Container>
     </Box>
   );
 }

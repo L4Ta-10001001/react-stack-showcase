@@ -1,52 +1,56 @@
-import { Box, Heading, Text, VStack, HStack, Badge, Button } from '@chakra-ui/react';
+import { Box, Typography, Chip, Stack, Button, Paper } from '@mui/material';
 import { Link } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import { useTodoStore } from '../store/useTodoStore';
+
+const TECHS = [
+  'Material UI', 'Zustand', 'TanStack Query',
+  'React Router v6', 'React Hook Form', 'Zod',
+  'Jest', 'RTL',
+];
 
 export function HomePage() {
-  const { isAuthenticated, user } = useAuth();
+  const todos = useTodoStore((s) => s.todos);
+  const remaining = todos.filter((t) => !t.completed).length;
 
   return (
-    <VStack spacing={8} align="start">
+    <Stack spacing={4}>
       <Box>
-        <Heading size="xl" mb={2}>Branch 01: Hooks, Context & Chakra UI</Heading>
-        <Text color="gray.600" fontSize="lg">
-          Core React fundamentals: hooks, Context API, routing, and form validation.
-        </Text>
+        <Typography variant="h4" gutterBottom>
+          Branch 02: Zustand, MUI & TanStack Query
+        </Typography>
+        <Typography color="text.secondary">
+          Global state with Zustand, server state with TanStack Query, and Material UI components.
+        </Typography>
       </Box>
 
-      {isAuthenticated && (
-        <Box bg="green.50" border="1px" borderColor="green.200" borderRadius="md" p={4} w="full">
-          <Text color="green.700">
-            Logged in as <strong>{user?.name}</strong> via Context API.
-          </Text>
-        </Box>
-      )}
+      <Paper variant="outlined" sx={{ p: 2 }}>
+        <Typography variant="subtitle2" gutterBottom>
+          Zustand Store (live):
+        </Typography>
+        <Typography>
+          {todos.length} todos total — <strong>{remaining} remaining</strong>
+        </Typography>
+      </Paper>
 
       <Box>
-        <Heading size="md" mb={3}>Technologies</Heading>
-        <HStack spacing={2} flexWrap="wrap">
-          {['Chakra UI', 'Context API', 'React Router v6', 'React Hook Form', 'Zod',
-            'useState', 'useEffect', 'useRef', 'Jest', 'RTL'].map((tech) => (
-            <Badge key={tech} colorScheme="teal" variant="solid" px={3} py={1}>
-              {tech}
-            </Badge>
+        <Typography variant="subtitle1" gutterBottom fontWeight="medium">
+          Technologies
+        </Typography>
+        <Stack direction="row" flexWrap="wrap" gap={1}>
+          {TECHS.map((t) => (
+            <Chip key={t} label={t} color="primary" variant="outlined" />
           ))}
-        </HStack>
+        </Stack>
       </Box>
 
-      <HStack spacing={3} flexWrap="wrap">
-        <Link to="/posts">
-          <Button colorScheme="teal">Posts — useEffect</Button>
-        </Link>
-        <Link to="/hooks-demo">
-          <Button colorScheme="purple" variant="outline">Hooks Demo — useRef</Button>
-        </Link>
-        {!isAuthenticated && (
-          <Link to="/login">
-            <Button colorScheme="blue" variant="outline">Login — Context + Form</Button>
-          </Link>
-        )}
-      </HStack>
-    </VStack>
+      <Stack direction="row" spacing={2}>
+        <Button variant="contained" component={Link} to="/todos">
+          Manage Todos (Zustand)
+        </Button>
+        <Button variant="outlined" component={Link} to="/posts">
+          Browse Posts (TanStack Query)
+        </Button>
+      </Stack>
+    </Stack>
   );
 }

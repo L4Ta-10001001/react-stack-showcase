@@ -1,28 +1,42 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { ChakraProvider } from '@chakra-ui/react';
-import { AuthProvider } from './context/AuthContext';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
+import { ThemeProvider, createTheme, CssBaseline } from '@mui/material';
 import { Layout } from './components/Layout';
 import { HomePage } from './pages/HomePage';
+import { TodosPage } from './pages/TodosPage';
 import { PostsPage } from './pages/PostsPage';
-import { HooksDemoPage } from './pages/HooksDemoPage';
-import { LoginPage } from './pages/LoginPage';
+
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: 1,
+      refetchOnWindowFocus: false,
+    },
+  },
+});
+
+const theme = createTheme({
+  palette: { primary: { main: '#1976d2' } },
+});
 
 function App() {
   return (
-    <ChakraProvider>
-      <AuthProvider>
+    <QueryClientProvider client={queryClient}>
+      <ThemeProvider theme={theme}>
+        <CssBaseline />
         <BrowserRouter>
           <Routes>
             <Route element={<Layout />}>
               <Route path="/" element={<HomePage />} />
+              <Route path="/todos" element={<TodosPage />} />
               <Route path="/posts" element={<PostsPage />} />
-              <Route path="/hooks-demo" element={<HooksDemoPage />} />
-              <Route path="/login" element={<LoginPage />} />
             </Route>
           </Routes>
         </BrowserRouter>
-      </AuthProvider>
-    </ChakraProvider>
+      </ThemeProvider>
+      <ReactQueryDevtools initialIsOpen={false} />
+    </QueryClientProvider>
   );
 }
 

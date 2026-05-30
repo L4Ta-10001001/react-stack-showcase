@@ -1,50 +1,63 @@
+import { useQuery } from '@tanstack/react-query';
 import {
-  Box, Heading, Text, VStack, Spinner, Alert, AlertIcon,
-  Card, CardBody,
-} from '@chakra-ui/react';
-import { usePosts } from '../hooks/usePosts';
+  Box, Typography, Stack, Card, CardContent,
+  Skeleton, Alert, Chip,
+} from '@mui/material';
+import { fetchPosts } from '../api/posts';
 
-// Demonstrates useEffect + useState for async data fetching
 export function PostsPage() {
-  const { posts, isLoading, error } = usePosts();
+  // TanStack Query: automatic caching, background refetch, loading/error states
+  const { data: posts, isLoading, isError, error } = useQuery({
+    queryKey: ['posts'],
+    queryFn: fetchPosts,
+    staleTime: 1000 * 60 * 5, // 5 minutes cache
+  });
 
   return (
-    <VStack spacing={6} align="start">
+    <Stack spacing={3}>
       <Box>
-        <Heading size="lg" mb={1}>Posts</Heading>
-        <Text color="gray.500" fontSize="sm">
-          Fetched with <strong>useEffect</strong> + <strong>useState</strong> from JSONPlaceholder
-        </Text>
+        <Typography variant="h5" gutterBottom>Posts</Typography>
+        <Typography color="text.secondary" variant="body2">
+          Server state managed with <strong>TanStack Query</strong> — automatic caching,
+          background refetch, and loading/error states.
+        </Typography>
       </Box>
 
-      {isLoading && (
-        <Box textAlign="center" w="full" py={10}>
-          <Spinner size="xl" color="teal.500" />
-          <Text mt={2} color="gray.500">Loading...</Text>
-        </Box>
-      )}
+      <Stack direction="row" spacing={1}>
+        <Chip label="queryKey: ['posts']" size="small" variant="outlined" />
+        <Chip label="staleTime: 5min" size="small" variant="outlined" />
+      </Stack>
 
-      {error && (
-        <Alert status="error">
-          <AlertIcon />
-          {error}
+      {isError && (
+        <Alert severity="error">
+          {error instanceof Error ? error.message : 'Failed to load posts'}
         </Alert>
       )}
 
-      {!isLoading && !error && (
-        <VStack spacing={4} w="full">
-          {posts.map((post) => (
-            <Card key={post.id} w="full" variant="outline">
-              <CardBody>
-                <Heading size="sm" mb={2} textTransform="capitalize">
-                  {post.title}
-                </Heading>
-                <Text color="gray.600" fontSize="sm">{post.body}</Text>
-              </CardBody>
-            </Card>
-          ))}
-        </VStack>
-      )}
-    </VStack>
+      <Stack spacing={2}>
+        {isLoading
+          ? Array.from({ length: 4 }).map((_, i) => (
+              <Card key={i} variant="outlined">
+                <CardContent>
+                  <Skeleton width="60%" />
+                  <Skeleton />
+                  <Skeleton width="80%" />
+                </CardContent>
+              </Card>
+            ))
+          : posts?.map((post) => (
+              <Card key={post.id} variant="outlined">
+                <CardContent>
+                  <Typography variant="subtitle1" fontWeight="medium" gutterBottom sx={{ textTransform: 'capitalize' }}>
+                    {post.title}
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary">
+                    {post.body}
+                  </Typography>
+                </CardContent>
+              </Card>
+            ))}
+      </Stack>
+    </Stack>
   );
 }
