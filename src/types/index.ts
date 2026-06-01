@@ -14,3 +14,16 @@ export interface Post {
 export interface AddTodoFormData {
   text: string;
 }
+
+export interface User {
+  id: number;
+  name: string;
+  email: string;
+}
+
+export interface AuthState {
+  user: User | null;
+  isAuthenticated: boolean;
+  login: (userData: User) => void;
+  logout: () => void;
+}

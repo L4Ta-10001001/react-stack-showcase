@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import {
-  AppBar, Toolbar, Typography, Button, Box, Chip,
+  AppBar, Toolbar, Typography, Button, Chip,
 } from '@mui/material';
 import { useTodoStore } from '../store/useTodoStore';
 
