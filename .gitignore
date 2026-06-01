@@ -6,3 +6,5 @@ dist/
 coverage/
 cypress/screenshots/
 cypress/videos/
+.agents/
+skills-lock.json
