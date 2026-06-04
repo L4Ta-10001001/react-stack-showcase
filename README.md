@@ -1,82 +1,72 @@
-# React Dojo — University Assignment Repository
+# Branch 02 — Zustand, Material UI & TanStack Query
 
-Curated React learning repository built for Web Programming evaluation.
-Each branch is an independent `React + TypeScript + Vite` project focused on a specific technology stack.
+## Purpose
 
-## Goal
+A Todo + Blog Posts app that combines client state management with server state.
+Demonstrates Zustand for local/global state, TanStack Query for API data,
+and Material UI for the component layer.
 
-Demonstrate practical usage of the modern React ecosystem through small, focused, runnable examples.
+## Technologies
 
-## Prerequisites
+| Technology | Role |
+|---|---|
+| Material UI v5 | Component library and theming |
+| Zustand v5 | Global client state (todos) |
+| TanStack Query v5 | Server state cache (posts) |
+| React Router v6 | Client-side routing, nested layouts |
+| React Hook Form | Form state and submission |
+| Zod | Schema validation |
+| useState / useEffect / useRef | Local state, side effects, DOM refs |
+| Jest + RTL | Unit and component tests |
 
-- Node.js 18+
-- npm 9+
-
-## Branch Matrix
-
-| Branch | UI Library | State Management | Router | Forms & Validation | Testing | Learning Objective |
-|---|---|---|---|---|---|---|
-| `01-hooks-context-chakra` | Chakra UI | Context API | React Router | React Hook Form + Zod | Jest + RTL | React fundamentals: hooks, context, routing |
-| `02-zustand-mui-tanstack-query` | Material UI | Zustand + TanStack Query | React Router | React Hook Form + Zod | Jest + RTL | Global state + server state in one app |
-| `03-mobx-tailwind-react-router` | Tailwind CSS | MobX | React Router | React Hook Form + Zod | Cypress | Reactive state model + utility-first styling |
-| `04-tanstack-router-zustand-tailwind` | Tailwind CSS | Zustand | TanStack Router | React Hook Form + Zod | Jest + RTL + Cypress | Type-safe routing and cart state architecture |
-| `05-tanstack-query-forms-mui` | Material UI | TanStack Query (server state) | React Router | React Hook Form + Zod | Jest + RTL | Mutations, optimistic updates, async form workflows |
-
-## Learning Roadmap
-
-Recommended order:
-
-1. `01-hooks-context-chakra`
-2. `02-zustand-mui-tanstack-query`
-3. `03-mobx-tailwind-react-router`
-4. `04-tanstack-router-zustand-tailwind`
-5. `05-tanstack-query-forms-mui`
-
-This progression moves from core React concepts to increasingly advanced state/routing/data patterns.
-
-## How to Run Any Branch
+## Run
 
 ```bash
-git checkout <branch-name>
 npm install
-npm run dev
+npm run dev       # http://localhost:5173
+npm test          # Jest + RTL
 ```
 
-## Test Commands
+## Folder Structure
 
-Depending on the branch:
-
-```bash
-# Jest + RTL branches
-npm test
-
-# Cypress branches (03 and 04)
-npm run cypress:open
-npm run cypress:run
+```
+src/
+├── api/
+│   └── posts.ts              # TanStack Query fetcher function
+├── components/
+│   ├── Layout.tsx            # Shell with Navbar + <Outlet />
+│   └── Navbar.tsx            # MUI AppBar with live Zustand todo counter
+├── context/
+│   └── AuthContext.tsx       # React Context API (educational comparison)
+├── hooks/
+│   ├── usePosts.ts           # Custom hook: useEffect + useState fetch
+│   └── useInputFocus.ts      # useRef for DOM focus
+├── pages/
+│   ├── HomePage.tsx          # Landing with live Zustand store stats
+│   ├── TodosPage.tsx         # Zustand CRUD + React Hook Form + Zod
+│   └── PostsPage.tsx         # TanStack Query fetching
+├── schemas/index.ts          # Zod validation schemas
+├── store/
+│   └── useTodoStore.ts       # Zustand store: todos, filter, actions
+├── types/index.ts            # TypeScript interfaces
+├── App.tsx                   # Root: QueryClient + MUI Theme + Router
+├── main.tsx                  # Vite entry point
+└── __tests__/
+    ├── useTodoStore.test.ts
+    ├── TodosPage.test.tsx
+    ├── AuthContext.test.tsx
+    ├── schemas.test.ts
+    └── useInputFocus.test.ts
 ```
 
-## Branch Strategy and Conventions
+## Key Concepts
 
-- Each branch is **self-contained** and independently runnable.
-- Examples are intentionally small for academic evaluation.
-- Folder naming conventions:
-  - Components: `PascalCase.tsx`
-  - Hooks: `useX.ts`
-  - Stores: `useXStore.ts` or `xStore.ts`
-  - Schemas: `xSchema.ts` or `schemas/index.ts`
-  - Tests: `*.test.ts` / `*.test.tsx`
+- **Zustand** — lightweight store (`create<T>((set) => ({...}))`) with selector-based subscriptions. No Provider wrapper needed.
+- **TanStack Query** — `useQuery({ queryKey, queryFn })` for server data with automatic caching, loading/error states, and refetch controls.
+- **Material UI** — declarative layout with `Container`, `Paper`, `AppBar`, `Chip`, and forms with `TextField`.
+- **React Hook Form** — uncontrolled inputs via `register()`, `zodResolver` bridges Zod errors into `formState.errors`.
+- **Zod** — schema-first validation with inferred TypeScript types (`z.infer<typeof schema>`).
 
-## Suggested Commit Sequence (Per Branch)
+## Author
 
-1. `feat: init vite react ts project`
-2. `feat: add ui library setup`
-3. `feat: configure router`
-4. `feat: add state management example`
-5. `feat: add forms with zod validation`
-6. `test: add unit/e2e tests`
-7. `docs: add branch-specific README`
-
-## Notes for Evaluation
-
-- This repository is designed as a learning showcase, not an enterprise app.
-- Every branch prioritizes conceptual clarity over architectural complexity.
+Erik Herrera — esherrera@uce.edu.ec
